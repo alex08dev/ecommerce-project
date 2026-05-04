@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All Products</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="saleBanner">
+      <div class="sale-container">
+        <p>
+          Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!<a
+            href="#"
+            >ShopNow</a
+          >
+        </p>
+        <button class="lng-btn">English<span class="arrow"></span></button>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container">
+        <div class="nav-bar">
+          <p>Exclusive</p>
+
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">About</a>
+            <a href="signup.html" id="nav-signup">Sign Up</a>
+          </div>
+
+          <div class="header-actions">
+            <div class="header__search">
+              <input
+                type="text"
+                placeholder="What are you looking for?"
+                class="search__input"
+              />
+              <button class="search__btn">
+                <img src="images/search-icon.svg" alt="Search" />
+              </button>
+            </div>
+
+            <a
+              href="wichlist.html"
+              class="header__wishlist"
+              aria-label="Wishlist"
+            >
+              <img src="images/Wishlist.svg" alt="Wishlist" />
+              <span id="wishlist-count"></span>
+            </a>
+
+            <a href="cart.html" class="header__cart" aria-label="Cart">
+              <img src="./images/Cart1%20with%20buy.svg" alt="cartIcon" />
+              <span id="cart-count"></span>
+            </a>
+
+            <div id="auth-section" style="display: none">
+              <div class="user-dropdown">
+                <a href="#" id="user-icon-btn">
+                  <img src="./images/user.svg" alt="userIcon" />
+                </a>
+                <div class="dropdown-menu" id="dropdown-menu">
+                  <a href="#" id="account-btn">👤 Manage My Account</a>
+                  <a href="cart.html">📦 My Order</a>
+                  <a href="#">❌ My Cancellations</a>
+                  <a href="#">⭐ My Reviews</a>
+                  <a href="#" id="logout-btn">🚪 Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="category-filter">
+      <div class="container">
+        <div id="category-filter-wrapper"></div>
+        <div class="search-filter">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search products..."
+          />
+        </div>
+      </div>
+    </section>
+    <section class="productsContainer">
+      <div id="allProducts"></div>
+    </section>
+
+    <script type="module" src="dist/script.min.js"></script>
+  </body>
+</html>

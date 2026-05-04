@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>admin panel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+     
+    <header class="header">
+      <div class="container">
+        <div class="nav-bar">
+          <p>Exclusive</p>
+
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">About</a>
+            <a href="signup.html" id="nav-signup">Sign Up</a>
+          </div>
+
+          <div class="header-actions">
+            <div class="header__search">
+              <input
+                type="text"
+                placeholder="What are you looking for?"
+                class="search__input"
+              />
+              <button class="search__btn">
+                <img src="images/search-icon.svg" alt="Search" />
+              </button>
+            </div>
+
+            <a
+              href="wichlist.html"
+              class="header__wishlist"
+              aria-label="Wishlist"
+            >
+              <img src="images/Wishlist.svg" alt="Wishlist" />
+              <span id="wishlist-count"></span>
+            </a>
+
+            <a href="cart.html" class="header__cart" aria-label="Cart">
+              <img src="./images/Cart1%20with%20buy.svg" alt="cartIcon" />
+              <span id="cart-count"></span>
+            </a>
+
+            <div id="auth-section" style="display: none">
+              <div class="user-dropdown">
+                <a href="#" id="user-icon-btn">
+                  <img src="./images/user.svg" alt="userIcon" />
+                </a>
+                <div class="dropdown-menu" id="dropdown-menu">
+                  <a href="#" id="account-btn">👤 Manage My Account</a>
+                  <a href="cart.html">📦 My Order</a>
+                  <a href="#">❌ My Cancellations</a>
+                  <a href="#">⭐ My Reviews</a>
+                  <a href="#" id="logout-btn">🚪 Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="h1-wrapper">
+      <h1>Welcome Admin</h1>
+    </div>
+    <div class="container">
+      <div class="control-panel-wrapper">
+        <div class="form-area">
+          <form id="counter-form">
+            <div>
+              <label>Pick a Date</label>
+              <input type="date" name="date-picker" id="counter-date" />
+            </div>
+            <button type="button" id="counterSubmit">Submit</button>
+            <button type="button" id="reset">Reset</button>
+          </form>
+        </div>
+        
+        <div id="counter">
+          <div id="days">
+            <p>Days</p>
+          </div>
+          <p>:</p>
+          <div id="hours">
+            <p>Hours</p>
+          </div>
+          <p>:</p>
+          <div id="minutes">
+            <p>Minutes</p>
+          </div>
+          <p>:</p>
+          <div id="seconds">
+            <p>Seconds</p>
+          </div>
+        </div>
+        <div>
+      <button type="button" id="reset-btn">Reset to original Array</button>
+    </div>
+        <div class="container admin-section">
+      <h2 class="admin-section-title"><span></span> Add New Product</h2>
+      <div class="add-product-card">
+        <form id="add-product-form" class="form-grid">
+ 
+          <div class="form-group">
+            <label for="product-name">Product Name</label>
+            <input type="text" id="product-name" placeholder="e.g. iPhone 17 Pro" />
+          </div>
+ 
+          <div class="form-group">
+            <label for="product-price">Price ($)</label>
+            <input type="number" id="product-price" placeholder="e.g. 999" min="0" />
+          </div>
+ 
+          <div class="form-group">
+            <label for="product-category">Category</label>
+            <select id="product-category">
+              <option value="">-- Select category --</option>
+              <!-- Populated by JS via renderCategoryOptions() -->
+            </select>
+          </div>
+ 
+          <div class="form-group">
+            <label for="product-image">Image Path</label>
+            <input type="text" id="product-image" placeholder="e.g. ./images/products/iphone17pro.webp" />
+          </div>
+ 
+          <div class="form-toggles">
+            <div class="toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="product-promoted" />
+                <span class="toggle-slider"></span>
+              </label>
+              <span class="toggle-label">On Sale</span>
+            </div>
+ 
+            <div class="form-group" style="flex-direction: row; align-items: center; gap: 12px; margin: 0;">
+              <label for="product-discount" style="white-space: nowrap;">Discount %</label>
+              <input
+                type="number"
+                id="product-discount"
+                placeholder="e.g. 20"
+                min="0"
+                max="100"
+                disabled
+                style="width: 100px;"
+              />
+            </div>
+ 
+            <div class="toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="product-bestseller" />
+                <span class="toggle-slider"></span>
+              </label>
+              <span class="toggle-label">Best Seller</span>
+            </div>
+          </div>
+ 
+          <button type="button" class="btn-add-product" id="btn-add-product">+ Add Product</button>
+ 
+        </form>
+      </div>
+    </div>
+ 
+    <!-- ── Products Table Section ── -->
+    <div class="container admin-section">
+      <h2 class="admin-section-title"><span></span> All Products</h2>
+      <div class="table-wrapper">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price ($)</th>
+              <th>On Sale</th>
+              <th>Discount (%)</th>
+              <th>Best Seller</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-tbody">
+            <!-- Populated by JS via renderAdminProducts() -->
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+   
+    
+
+    <script type="module" src="dist/script.min.js"></script>
+  </body>
+</html>
